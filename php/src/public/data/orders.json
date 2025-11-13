@@ -1,0 +1,73 @@
+[
+  {
+    "order_id": 1001,
+    "store_id": 101,
+    "store_name": "Toko Kebin",
+    "total_price": 25000,
+    "shipping_address": "Jl. Pisang No. 1, Kota Nimons",
+    "status": "received",
+    "created_at": "2025-10-20T10:30:00Z",
+    "received_at": "2025-10-22T14:00:00Z",
+    "items": [
+      {
+        "product_id": 1,
+        "product_name": "Pisang Ambon Super Premium",
+        "quantity": 1,
+        "price_at_order": 25000
+      }
+    ]
+  },
+  {
+    "order_id": 1002,
+    "store_id": 102,
+    "store_name": "Stewart's Garage",
+    "total_price": 750000,
+    "shipping_address": "Jl. Pisang No. 1, Kota Nimons",
+    "status": "on_delivery",
+    "created_at": "2025-10-25T11:00:00Z",
+    "delivery_time": "2025-10-29T00:00:00Z",
+    "items": [
+      {
+        "product_id": 2,
+        "product_name": "Gitar Listrik Bekas",
+        "quantity": 1,
+        "price_at_order": 750000
+      }
+    ]
+  },
+  {
+    "order_id": 1003,
+    "store_id": 101,
+    "store_name": "Toko Kebin",
+    "total_price": 120000,
+    "shipping_address": "Jl. Pisang No. 1, Kota Nimons",
+    "status": "waiting_approval",
+    "created_at": "2025-10-27T09:00:00Z",
+    "items": [
+      {
+        "product_id": 3,
+        "product_name": "Jubah Supermini (Edisi Terbatas)",
+        "quantity": 1,
+        "price_at_order": 120000
+      }
+    ]
+  },
+  {
+    "order_id": 1004,
+    "store_id": 103,
+    "store_name": "Lab Dr. Neroifa",
+    "total_price": 5000,
+    "shipping_address": "Jl. Pisang No. 1, Kota Nimons",
+    "status": "rejected",
+    "created_at": "2025-10-26T15:00:00Z",
+    "reject_reason": "Barang meledak saat dikemas.",
+    "items": [
+      {
+        "product_id": 4,
+        "product_name": "Penemuan Aneh (Tidak Berfungsi)",
+        "quantity": 1,
+        "price_at_order": 5000
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+/* === Page Loader (Baru) === */
+#page-loader {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+    text-align: center;
+}
+#page-loader p {
+    font-size: 1.1rem;
+    color: var(--text-grey);
+    margin-top: 1rem;
+}
+
+/* === Override Form Inputs untuk Background Putih === */
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+}
+
+/* Penyesuaian untuk Halaman Edit: */
+/* Sembunyikan upload box by default, tampilkan preview box */
+#file-upload-box {
+    display: none; 
+}
+#file-preview-box {
+    display: block; /* Tampil by default */
+}

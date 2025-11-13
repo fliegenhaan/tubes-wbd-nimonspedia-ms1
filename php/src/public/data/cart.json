@@ -1,0 +1,41 @@
+[
+  {
+    "store_id": 101,
+    "store_name": "Toko Kebin",
+    "items": [
+      {
+        "cart_item_id": 1,
+        "product_id": 1,
+        "product_name": "Pisang Ambon Super Premium",
+        "price": 25000,
+        "main_image_path": "/public/uploads/pisang.jpg",
+        "quantity": 2,
+        "stock": 50
+      },
+      {
+        "cart_item_id": 2,
+        "product_id": 3,
+        "product_name": "Jubah Supermini (Edisi Terbatas)",
+        "price": 120000,
+        "main_image_path": "/public/uploads/jubah.jpg",
+        "quantity": 1,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "store_id": 102,
+    "store_name": "Stewart's Garage",
+    "items": [
+      {
+        "cart_item_id": 3,
+        "product_id": 2,
+        "product_name": "Gitar Listrik Bekas",
+        "price": 750000,
+        "main_image_path": "/public/uploads/gitar.jpg",
+        "quantity": 1,
+        "stock": 1
+      }
+    ]
+  }
+]

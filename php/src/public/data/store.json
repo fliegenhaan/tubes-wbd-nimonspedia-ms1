@@ -1,0 +1,26 @@
+{
+  "store_id": 101,
+  "user_id": 2,
+  "store_name": "Toko Kebin",
+  "store_description": "<h3>Selamat Datang di Toko Kebin!</h3><p>Kami menjual segala kebutuhan Nimons, terutama yang berbentuk pisang. Kualitas terjamin, harga bersahabat.</p>",
+  "store_logo_path": "/public/uploads/logo_kebin.png",
+  "balance": 5000000,
+  "products": [
+    {
+      "product_id": 1,
+      "product_name": "Pisang Ambon Super Premium",
+      "price": 25000,
+      "stock": 50,
+      "main_image_path": "/public/uploads/pisang.jpg",
+      "category_name": "Makanan & Minuman"
+    },
+    {
+      "product_id": 3,
+      "product_name": "Jubah Supermini (Edisi Terbatas)",
+      "price": 120000,
+      "stock": 10,
+      "main_image_path": "/public/uploads/jubah.jpg",
+      "category_name": "Fashion"
+    }
+  ]
+}

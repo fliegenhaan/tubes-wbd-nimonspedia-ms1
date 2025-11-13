@@ -1,0 +1,133 @@
+{
+  "Database": {
+    "User": {
+      "columns": {
+        "user_id": { "type": "int", "primary_key": true, "auto_increment": true, "nullable": false },
+        "email": { "type": "string", "unique": true, "nullable": false },
+        "password": { "type": "string", "nullable": false },
+        "role": { "type": "enum('BUYER','SELLER')", "nullable": false },
+        "name": { "type": "string", "nullable": false },
+        "address": { "type": "string", "nullable": true },
+        "balance": { "type": "int", "default": 0, "nullable": false },
+        "created_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false },
+        "updated_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false }
+      },
+      "indexes": ["email"],
+      "unique": ["email"]
+    },
+
+    "Store": {
+      "columns": {
+        "store_id": { "type": "int", "primary_key": true, "auto_increment": true, "nullable": false },
+        "user_id": { "type": "int", "foreign_key": "User.user_id", "unique": true, "nullable": false },
+        "store_name": { "type": "string", "unique": true, "nullable": false },
+        "store_description": { "type": "string", "nullable": true },
+        "store_logo_path": { "type": "string", "nullable": true },
+        "balance": { "type": "int", "default": 0, "nullable": false },
+        "created_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false },
+        "updated_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false }
+      },
+      "indexes": ["user_id", "store_name"],
+      "foreign_keys": {
+        "user_id": { "references": "User(user_id)", "on_delete": "CASCADE" }
+      }
+    },
+
+    "Product": {
+      "columns": {
+        "product_id": { "type": "int", "primary_key": true, "auto_increment": true, "nullable": false },
+        "store_id": { "type": "int", "foreign_key": "Store.store_id", "nullable": false },
+        "product_name": { "type": "string", "nullable": false },
+        "description": { "type": "text", "nullable": true },
+        "price": { "type": "int", "nullable": false },
+        "stock": { "type": "int", "nullable": false },
+        "main_image_path": { "type": "string", "nullable": true },
+        "created_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false },
+        "updated_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false },
+        "deleted_at": { "type": "datetime", "default": null, "nullable": true }
+      },
+      "indexes": ["store_id", "product_name"],
+      "foreign_keys": {
+        "store_id": { "references": "Store(store_id)", "on_delete": "CASCADE" }
+      }
+    },
+
+    "Cart_Item": {
+      "columns": {
+        "cart_item_id": { "type": "int", "primary_key": true, "auto_increment": true, "nullable": false },
+        "buyer_id": { "type": "int", "foreign_key": "User.user_id", "nullable": false },
+        "product_id": { "type": "int", "foreign_key": "Product.product_id", "nullable": false },
+        "quantity": { "type": "int", "nullable": false },
+        "created_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false },
+        "updated_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false }
+      },
+      "indexes": ["buyer_id", "product_id"],
+      "foreign_keys": {
+        "buyer_id": { "references": "User(user_id)", "on_delete": "CASCADE" },
+        "product_id": { "references": "Product(product_id)", "on_delete": "CASCADE" }
+      }
+    },
+
+    "Category": {
+      "columns": {
+        "category_id": { "type": "int", "primary_key": true, "auto_increment": true, "nullable": false },
+        "name": { "type": "string", "unique": true, "nullable": false }
+      },
+      "indexes": ["name"]
+    },
+
+    "Category_Item": {
+      "columns": {
+        "category_id": { "type": "int", "foreign_key": "Category.category_id", "nullable": false },
+        "product_id": { "type": "int", "foreign_key": "Product.product_id", "nullable": false }
+      },
+      "primary_key": ["category_id", "product_id"],
+      "indexes": ["category_id", "product_id"],
+      "foreign_keys": {
+        "category_id": { "references": "Category(category_id)", "on_delete": "CASCADE" },
+        "product_id": { "references": "Product(product_id)", "on_delete": "CASCADE" }
+      }
+    },
+
+    "Order": {
+      "columns": {
+        "order_id": { "type": "int", "primary_key": true, "auto_increment": true, "nullable": false },
+        "buyer_id": { "type": "int", "foreign_key": "User.user_id", "nullable": false },
+        "store_id": { "type": "int", "foreign_key": "Store.store_id", "nullable": false },
+        "total_price": { "type": "int", "nullable": false },
+        "shipping_address": { "type": "string", "nullable": false },
+        "status": {
+          "type": "enum('waiting_approval','approved','rejected','on_delivery','received')",
+          "default": "'waiting_approval'",
+          "nullable": false
+        },
+        "reject_reason": { "type": "text", "nullable": true },
+        "confirmed_at": { "type": "datetime", "nullable": true },
+        "delivery_time": { "type": "datetime", "nullable": true },
+        "received_at": { "type": "datetime", "nullable": true },
+        "created_at": { "type": "datetime", "default": "CURRENT_TIMESTAMP", "nullable": false }
+      },
+      "indexes": ["buyer_id", "store_id", "status"],
+      "foreign_keys": {
+        "buyer_id": { "references": "User(user_id)", "on_delete": "CASCADE" },
+        "store_id": { "references": "Store(store_id)", "on_delete": "CASCADE" }
+      }
+    },
+
+    "Order_Items": {
+      "columns": {
+        "order_item_id": { "type": "int", "primary_key": true, "auto_increment": true, "nullable": false },
+        "order_id": { "type": "int", "foreign_key": "Order.order_id", "nullable": false },
+        "product_id": { "type": "int", "foreign_key": "Product.product_id", "nullable": false },
+        "quantity": { "type": "int", "nullable": false },
+        "price_at_order": { "type": "int", "nullable": false },
+        "subtotal": { "type": "int", "nullable": false }
+      },
+      "indexes": ["order_id", "product_id"],
+      "foreign_keys": {
+        "order_id": { "references": "Order(order_id)", "on_delete": "CASCADE" },
+        "product_id": { "references": "Product(product_id)", "on_delete": "CASCADE" }
+      }
+    }
+  }
+}

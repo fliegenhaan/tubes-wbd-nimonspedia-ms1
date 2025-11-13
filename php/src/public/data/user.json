@@ -1,0 +1,8 @@
+{
+  "user_id": 1,
+  "name": "Buyer Pop",
+  "email": "pop@nimons.com",
+  "address": "Jl. Pisang No. 1, Kota Nimons",
+  "balance": 1500000,
+  "role": "BUYER"
+}

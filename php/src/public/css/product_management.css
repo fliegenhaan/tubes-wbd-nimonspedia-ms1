@@ -1,0 +1,279 @@
+/* === Product Management Styles === */
+/* Menggunakan variabel global dari style.css */
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    /* min-height: 100vh; <-- DIHAPUS (Ini penyebab layout rusak) */
+    /* background-color: var(--white-2); <-- DIHAPUS (Sudah di-handle global 'body') */
+}
+
+.main-content {
+    flex: 1;
+    padding: 24px 1.5rem 40px 1.5rem; /* Beri padding atas kecil, bawah besar */
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* === Page Header === */
+.page-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px; /* Kurangi margin */
+    gap: 16px;
+    background: var(--white-1); /* Ganti dari --white */
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Ganti dari --card-shadow */
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black-2); /* Ganti dari --dark-grey */
+    margin: 0;
+}
+
+.page-header .btn {
+    width: 100%;
+}
+
+/* === Controls Bar === */
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    background: var(--white-1); /* Ganti dari --white */
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Ganti dari --card-shadow */
+    margin-bottom: 1.5rem;
+}
+.control-group {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+}
+.control-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--gray-2); /* Ganti dari --text-grey */
+}
+.control-group input[type="text"],
+.control-group select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--gray-1); /* Ganti dari --border-color */
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--white-1); /* Ganti dari --white */
+}
+
+/* === Loading & Empty States === */
+.product-list-container {
+    position: relative;
+    min-height: 200px;
+}
+.loading-state, .empty-state {
+    display: none;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--white-1); /* Ganti dari --white */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Ganti dari --card-shadow */
+}
+.empty-state h2 { font-size: 1.5rem; }
+.empty-state p { margin-bottom: 1.5rem; color: var(--gray-2); /* Ganti dari --text-grey */ }
+.empty-state .btn { margin-top: 0.5rem; }
+
+/* Spinner */
+.spinner {
+    border: 4px solid var(--white-2); /* Ganti dari --light-grey */
+    border-top: 4px solid var(--green-1); /* Ganti dari --primary-color */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* === Tabel Produk === */
+.table-responsive-wrapper {
+    overflow-x: auto;
+    background: var(--white-1); /* Ganti dari --white */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Ganti dari --card-shadow */
+}
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.product-table th, 
+.product-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-cards); /* Ganti dari --border-color */
+    vertical-align: middle;
+}
+.product-table th {
+    background-color: #f9fafb; /* Ini oke */
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gray-2); /* Ganti dari --text-grey */
+}
+.product-table tbody tr:hover {
+    background-color: #fdfdfd;
+}
+
+/* Kolom khusus */
+.product-thumbnail img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-cards); /* Ganti dari --border-color */
+}
+.product-name { font-weight: 600; color: var(--black-2); /* Ganti dari --dark-grey */ }
+.product-price { color: var(--black-1); font-weight: 600; } /* Ganti dari --primary-dark */
+.product-stock.low-stock { color: var(--red); font-weight: 600; } /* Ganti dari --danger-color */
+.product-status .status-pill {
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.product-status .status-active { background-color: #e6f7ea; color: var(--green-1); } /* Ganti dari --primary-dark */
+.product-status .status-archived { background-color: #f0f0f0; color: var(--gray-2); } /* Ganti dari --text-grey */
+.product-actions { display: flex; gap: 0.5rem; }
+.product-actions .btn { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+.product-actions .btn-edit { background-color: #007bff; color: var(--white-1); } /* Ganti dari --blue-info */
+.product-actions .btn-edit:hover { background-color: #0056b3; }
+
+/* === Modal Konfirmasi === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    place-items: center;
+    z-index: 2000;
+    padding: 1rem;
+}
+.modal-overlay.visible { display: grid; }
+.modal-content {
+    background: var(--white-1); /* Ganti dari --white */
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.modal-content h2 { font-size: 1.5rem; }
+.modal-content p { margin: 0.5rem 0 1.5rem 0; color: var(--gray-2); /* Ganti dari --text-grey */ }
+.modal-actions { display: flex; justify-content: flex-end; gap: 1rem; }
+.btn-danger .spinner-small {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: var(--white-1); /* Ganti dari --white */
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 0.5rem;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* TAMBAHAN: Style untuk Tombol Modal */
+.btn-secondary {
+    background-color: var(--white-1);
+    color: var(--black-2);
+    border: 1px solid var(--gray-1);
+}
+.btn-secondary:hover {
+    background-color: var(--white-2);
+}
+.btn-danger {
+    background-color: var(--red);
+    color: var(--white-1);
+    border-color: var(--red);
+}
+.btn-danger:hover {
+    background-color: #d93a4f; /* Warna merah lebih gelap */
+    border-color: #d93a4f;
+}
+
+/* === Footer (Dihapus) === */
+/* .footer { ... } <-- DIHAPUS, karena sudah di-handle oleh footer.php */
+
+/* === Media Queries (Responsiveness) === */
+
+/* Tablet (misal: > 600px) */
+@media (min-width: 600px) {
+    .main-content { padding: 40px 2rem; }
+    /* .navbar { padding: 1rem 2rem; } <-- Hapus, navbar di-handle global */
+    .page-header {
+        flex-direction: row;
+        align-items: center;
+    }
+    .page-header .btn { width: auto; }
+}
+
+/* Tablet & Desktop Kecil (Konten Tabel Responsif) */
+@media (max-width: 900px) {
+    .product-table thead {
+        display: none;
+    }
+    .product-table tr {
+        display: block;
+        border: 1px solid var(--border-cards); /* Ganti dari --border-color */
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Ganti dari --card-shadow */
+        background: var(--white-1); /* Ganti dari --white */
+    }
+    .product-table td {
+        display: block;
+        text-align: right;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px dotted var(--border-cards); /* Ganti dari --border-color */
+        position: relative;
+    }
+    .product-table td:last-child {
+        border-bottom: none;
+    }
+    .product-table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: var(--black-2); /* Ganti dari --dark-grey */
+        text-align: left;
+    }
+    
+    .product-table td.product-thumbnail {
+        text-align: center;
+    }
+    .product-table td.product-thumbnail::before {
+        display: none;
+    }
+    .product-table td.product-actions {
+        text-align: center;
+        padding-top: 1rem;
+    }
+    .product-table td.product-actions::before {
+        display: none;
+    }
+    .product-actions {
+        justify-content: center;
+    }
+}

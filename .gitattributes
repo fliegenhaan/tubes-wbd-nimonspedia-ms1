@@ -1,0 +1,9 @@
+# Semua file teks pakai LF (linux)
+* text eol=lf
+
+# File biner (tidak diubah line ending-nya)
+*.png binary
+*.jpg binary
+*.exe binary
+*.dll binary
+*.sql binary

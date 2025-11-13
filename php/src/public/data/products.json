@@ -1,0 +1,50 @@
+[
+  {
+    "product_id": 1,
+    "store_id": 101,
+    "store_name": "Toko Kebin",
+    "product_name": "Pisang Ambon Super Premium",
+    "description": "<p>Pisang segar langsung dari kebun, dipetik oleh Nimons terlatih.</p><p>Manis dan penuh nutrisi. <strong>Stok terbatas!</strong></p><ul><li>Bebas pestisida</li><li>Kualitas ekspor</li></ul>",
+    "price": 25000,
+    "stock": 50,
+    "main_image_path": "/public/uploads/pisang.jpg",
+    "category_id": 1,
+    "category_name": "Makanan & Minuman"
+  },
+  {
+    "product_id": 2,
+    "store_id": 102,
+    "store_name": "Stewart's Garage",
+    "product_name": "Gitar Listrik Bekas",
+    "description": "<p>Gitar legendaris Stewart, sedikit lecet tapi suara masih <em>rock and roll!</em></p>",
+    "price": 750000,
+    "stock": 1,
+    "main_image_path": "/public/uploads/gitar.jpg",
+    "category_id": 2,
+    "category_name": "Hobi & Koleksi"
+  },
+  {
+    "product_id": 3,
+    "store_id": 101,
+    "store_name": "Toko Kebin",
+    "product_name": "Jubah Supermini (Edisi Terbatas)",
+    "description": "<p>Jubah untuk para pahlawan Nimons. Dibuat dari bahan anti-gravitasi (mungkin).</p>",
+    "price": 120000,
+    "stock": 10,
+    "main_image_path": "/public/uploads/jubah.jpg",
+    "category_id": 3,
+    "category_name": "Fashion"
+  },
+  {
+    "product_id": 4,
+    "store_id": 103,
+    "store_name": "Lab Dr. Neroifa",
+    "product_name": "Penemuan Aneh (Tidak Berfungsi)",
+    "description": "<p>Saya tidak yakin ini apa, tapi terlihat canggih. Dijual apa adanya.</p>",
+    "price": 5000,
+    "stock": 0,
+    "main_image_path": "/public/uploads/penemuan.jpg",
+    "category_id": 4,
+    "category_name": "Lain-lain"
+  }
+]

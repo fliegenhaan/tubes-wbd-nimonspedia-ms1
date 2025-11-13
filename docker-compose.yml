@@ -1,0 +1,34 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./php/src:/var/www/html
+      - uploads_data:/var/www/html/public/uploads
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=tokped_db
+      - DB_USER=tokped_user
+      - DB_PASS=tokped_password123
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: tokped_db
+      POSTGRES_USER: tokped_user
+      POSTGRES_PASSWORD: tokped_password123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init/init_db_with_tuples.sql:/docker-entrypoint-initdb.d/init_db.sql
+
+volumes:
+  postgres_data:
+  uploads_data:

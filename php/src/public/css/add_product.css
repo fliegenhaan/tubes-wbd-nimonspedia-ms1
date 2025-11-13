@@ -1,0 +1,232 @@
+/* === Header Halaman (Reuse) === */
+.page-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+.page-header .btn { width: 100%; }
+
+/* === Form Styling === */
+.form-card {
+    background: var(--white) !important;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile first: 1 kolom */
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--black-2, #1E2025) !important;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #ffffff;
+    background: #ffffff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    background-color: #ffffff;
+    background: #ffffff;
+}
+
+.char-counter {
+    font-size: 0.8rem;
+    color: var(--text-grey);
+    text-align: right;
+    margin-top: 0.25rem;
+}
+
+/* === Validasi Styling === */
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    display: none; /* Sembunyi by default */
+}
+.error-message.visible {
+    display: block;
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid,
+.form-group select.invalid {
+    border-color: var(--danger-color);
+    background-color: #fff8f8;
+}
+
+/* === File Upload & Preview Styling === */
+.file-upload-box {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    background-color: #ffffff;
+    background: #ffffff;
+    transition: background-color 0.3s ease;
+}
+.file-upload-box:hover {
+    background-color: #f7f9f8;
+    border-color: var(--primary-color);
+}
+.file-upload-box span {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.file-upload-box small {
+    color: var(--text-grey);
+}
+
+.file-preview-box {
+    display: none; /* Sembunyi by default */
+    max-width: 300px;
+    text-align: center;
+}
+.file-preview-box img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+#change-image-btn {
+    display: block;
+    margin: 0 auto;
+}
+
+/* === Form Actions === */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#save-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+#save-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+/* Spinner-small harus sudah ada dari CSS sebelumnya */
+
+/* === Toast Notification Styling === */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 3000;
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: all 0.4s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+.toast.success {
+    background-color: var(--primary-color);
+}
+.toast.error {
+    background-color: var(--danger-color);
+}
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* === Validasi Styling === */
+.error-message.visible {
+    display: block;
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid,
+.form-group select.invalid {
+    border-color: var(--danger-color);
+    background-color: #fff8f8;
+}
+
+/* === Quill Editor Styling (BARU) === */
+.form-group #product-description-editor .ql-toolbar {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border: 1px solid var(--border-color);
+    border-bottom: 0;
+    background: #fdfdfd;
+}
+.form-group #product-description-editor .ql-container {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+}
+.form-group #product-description-editor .ql-editor {
+    min-height: 200px;
+}
+
+/* Validasi error untuk Quill (BARU) */
+.form-group #product-description-editor .ql-toolbar.invalid,
+.form-group #product-description-editor .ql-container.invalid {
+     border-color: var(--danger-color) !important;
+}
+.form-group #product-description-editor .ql-container.invalid {
+    background-color: #fff8f8;
+}
+
+
+/* === Media Queries === */
+@media (min-width: 768px) {
+    .page-header {
+        flex-direction: row;
+        align-items: center;
+    }
+    .page-header .btn { width: auto; }
+    
+    .form-grid {
+        grid-template-columns: 1fr 1fr; /* 2 kolom */
+        gap: 2rem;
+    }
+    .form-card {
+        padding: 2rem;
+    }
+}

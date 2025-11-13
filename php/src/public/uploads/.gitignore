@@ -1,0 +1,4 @@
+products/*
+!products/.gitkeep
+stores/*
+!stores/.gitkeep
